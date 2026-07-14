@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SnapCards — Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-mark">◲</span>
+      <span class="brand-name">SnapCards</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-page">Library</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="totals" class="totals" data-testid="review-totals"></span>
+    </div>
+  </header>
+
+  <main class="review" data-testid="review-root">
+    <aside class="side">
+      <div class="side-header">
+        <div class="side-title">Collections</div>
+        <button id="btn-new-col" class="tiny-btn" data-testid="review-new-collection-btn">＋ New</button>
+      </div>
+      <div id="collections-side" class="side-list"></div>
+      <div id="side-empty" class="side-empty" style="display:none;">
+        <div>No collections yet.</div>
+        <div class="muted small">Use the extension popup to snap your first question.</div>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div id="stage-empty" class="stage-empty" data-testid="review-empty">
+        <div class="stage-title-serif">Start with a screenshot.</div>
+        <p class="stage-sub">Click the SnapCards icon in your browser toolbar, drag over a question,
+          and it becomes a flashcard here. Leave the answer blank to let GPT-5.2 handle it.</p>
+      </div>
+
+      <div id="stage-content" style="display:none;">
+        <div class="stage-head">
+          <div>
+            <input id="col-title-input" class="col-title" data-testid="review-collection-title-input" />
+            <div class="col-meta">
+              <span id="col-card-count"></span>
+              <button id="btn-delete-col" class="link-danger" data-testid="review-delete-collection-btn">Delete collection</button>
+            </div>
+          </div>
+          <div class="mode-switch">
+            <button id="mode-grid" class="mode-btn active" data-testid="review-mode-grid">Grid</button>
+            <button id="mode-study" class="mode-btn" data-testid="review-mode-study">Study</button>
+          </div>
+        </div>
+
+        <div class="export-bar" data-testid="review-export-bar">
+          <div class="export-label">Turn this collection into a quiz</div>
+          <div class="export-actions">
+            <button id="btn-live-quiz" class="primary-btn export-btn" data-testid="export-live-quiz-btn">
+              ▶ Start Live Quiz
+            </button>
+            <button id="btn-copy-qa" class="ghost-btn export-btn" data-testid="export-copy-qa-btn">
+              📋 Copy Q&amp;A
+            </button>
+            <button id="btn-export-csv" class="ghost-btn export-btn" data-testid="export-csv-btn">
+              ⬇ CSV (Quizlet)
+            </button>
+            <button id="btn-google-forms" class="ghost-btn export-btn" data-testid="export-google-forms-btn">
+              📄 Google Forms
+            </button>
+            <button id="btn-ms-forms" class="ghost-btn export-btn" data-testid="export-ms-forms-btn">
+              📄 Microsoft Forms
+            </button>
+            <button id="btn-extract-all" class="tiny-btn" data-testid="export-extract-all-btn" title="Uses AI to read the questions off any card that doesn't have a question text yet.">
+              Extract questions from images
+            </button>
+          </div>
+          <div id="export-status" class="export-status" style="display:none;"></div>
+        </div>
+
+        <div id="grid-view" class="grid" data-testid="review-grid"></div>
+
+        <div id="study-view" class="study" style="display:none;" data-testid="review-study">
+          <div class="study-progress">
+            <span id="study-index">1</span>
+            <span class="muted"> / </span>
+            <span id="study-total">1</span>
+          </div>
+          <div class="study-card">
+            <img id="study-img" class="study-img" alt="flashcard" data-testid="review-study-img" />
+            <div class="study-actions">
+              <button id="study-reveal" class="primary-btn" data-testid="review-study-reveal-btn">Reveal answer</button>
+              <button id="study-reveal-ai" class="ghost-btn" data-testid="review-study-reveal-ai-btn" style="display:none;">Ask AI now</button>
+            </div>
+            <div id="study-answer" class="study-answer" style="display:none;" data-testid="review-study-answer"></div>
+          </div>
+          <div class="study-nav">
+            <button id="study-prev" class="ghost-btn" data-testid="review-study-prev">← Prev</button>
+            <button id="study-next" class="ghost-btn" data-testid="review-study-next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>

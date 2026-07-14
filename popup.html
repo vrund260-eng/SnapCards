@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SnapCards</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap" data-testid="popup-root">
+    <header class="hdr">
+      <div class="brand">
+        <span class="brand-mark">◲</span>
+        <span class="brand-name">SnapCards</span>
+      </div>
+      <button class="ghost-btn" id="btn-open-review" data-testid="popup-open-review-btn" title="Open review page">
+        Review →
+      </button>
+    </header>
+
+    <div class="hero">
+      <div class="hero-label">Snap a question · make a flashcard</div>
+      <button id="btn-capture" class="cta" data-testid="popup-capture-btn">
+        <span class="cta-dot"></span>
+        <span>Take Screenshot</span>
+      </button>
+      <div class="hint" id="capture-hint">Drag over a question on the current page.</div>
+    </div>
+
+    <section class="stats" data-testid="popup-stats">
+      <div class="stat">
+        <div class="stat-value" id="stat-collections">0</div>
+        <div class="stat-label">collections</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-cards">0</div>
+        <div class="stat-label">flashcards</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">local storage</div>
+      </div>
+    </section>
+
+    <section class="collections" data-testid="popup-collections-list">
+      <div class="section-title">Recent collections</div>
+      <div id="collections-list" class="collection-items"></div>
+      <div id="empty-state" class="empty" style="display:none;">
+        <div class="empty-title">No collections yet</div>
+        <div class="empty-sub">Take your first screenshot to start.</div>
+      </div>
+    </section>
+
+    <footer class="ftr">
+      <span>Local storage · GPT-5.2 vision</span>
+    </footer>
+  </div>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

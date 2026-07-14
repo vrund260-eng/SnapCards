@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SnapCards — New Flashcard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-mark">◲</span>
+      <span class="brand-name">SnapCards</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-page">New flashcard</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="link-btn" id="link-review" data-testid="editor-open-review-link">Review library →</a>
+    </div>
+  </header>
+
+  <main class="editor" data-testid="editor-root">
+    <section class="preview-col">
+      <div class="preview-label">Snapped question</div>
+      <div class="preview-frame" id="preview-frame">
+        <div class="preview-empty" id="preview-empty">
+          <div class="skel"></div>
+          <div class="preview-empty-label">Loading capture…</div>
+        </div>
+        <img id="preview-img" alt="Snapped question" style="display:none;" data-testid="editor-preview-img"/>
+      </div>
+      <div class="src-row">
+        <span class="src-label">Source</span>
+        <span id="src-url" class="src-url"></span>
+      </div>
+    </section>
+
+    <section class="form-col">
+      <div>
+        <div class="field-label">
+          Card name <span class="muted">(optional — helps you find this flashcard later)</span>
+        </div>
+        <input id="card-name" class="input" placeholder="e.g. Photosynthesis MCQ · Chapter 4 Q7" data-testid="editor-card-name" />
+      </div>
+
+      <div>
+        <div class="field-label">Collection</div>
+        <div class="collection-picker">
+          <select id="collection-select" class="input" data-testid="editor-collection-select">
+            <option value="__new__">+ Create new collection…</option>
+          </select>
+          <input id="new-collection-input" class="input" placeholder="Collection name (e.g. Biology · Chapter 4)" data-testid="editor-new-collection-input" />
+        </div>
+      </div>
+
+      <div>
+        <div class="field-label">
+          Your answer <span class="muted">(optional — leave blank for AI to answer)</span>
+        </div>
+        <textarea id="user-answer" class="input textarea" rows="6" placeholder="Type the answer if you already know it. Skip to let GPT-5.2 answer." data-testid="editor-user-answer"></textarea>
+      </div>
+
+      <div>
+        <div class="field-label">
+          Note / hint for AI <span class="muted">(optional)</span>
+        </div>
+        <input id="question-note" class="input" placeholder="e.g. Focus on the third bullet point" data-testid="editor-question-note" />
+      </div>
+
+      <div class="save-row">
+        <button id="btn-save" class="primary-btn" data-testid="editor-save-btn">
+          <span id="btn-save-label">Save flashcard</span>
+        </button>
+        <button id="btn-cancel" class="ghost-btn" data-testid="editor-cancel-btn">Discard</button>
+      </div>
+
+      <div id="status-msg" class="status" data-testid="editor-status" style="display:none;"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
